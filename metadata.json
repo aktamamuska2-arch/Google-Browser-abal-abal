@@ -1,0 +1,6 @@
+{
+  "name": "Google Chrome",
+  "description": "Browser web bergaya Google Chrome lengkap dengan tab, omnibox, mode penyamaran, pencarian web langsung, dan proxy penjelajahan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

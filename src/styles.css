@@ -1,0 +1,313 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons+Outlined');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --chrome-frame: #d3e3fd;
+  --chrome-frame-inactive: #e4ebf7;
+  --chrome-toolbar: #ffffff;
+  --chrome-omnibox: #edf2fa;
+  --chrome-omnibox-hover: #e1e9f6;
+  --chrome-omnibox-focus: #ffffff;
+  --chrome-surface: #f8fafd;
+  --chrome-surface-hover: #eef2f8;
+  --chrome-border: rgba(0, 0, 0, 0.08);
+  --chrome-border-strong: rgba(0, 0, 0, 0.14);
+  --chrome-text: #1f1f1f;
+  --chrome-text-muted: #5e6368;
+  --chrome-accent: #0b57d0;
+  --chrome-accent-soft: #d3e3fd;
+  --chrome-accent-text: #041e49;
+  --chrome-tab-hover: #c5dafc;
+  --chrome-divider: rgba(68, 71, 70, 0.18);
+  --chrome-menu-bg: #ffffff;
+  --chrome-menu-hover: #f1f3f4;
+  --chrome-page-bg: #ffffff;
+  --chrome-ntp-card: #f0f4f9;
+  --chrome-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.theme-sage {
+  --chrome-frame: #d5e5d8;
+  --chrome-frame-inactive: #e4ece6;
+  --chrome-omnibox: #edf3ee;
+  --chrome-omnibox-hover: #dfe9e1;
+  --chrome-tab-hover: #c3d9c7;
+  --chrome-accent: #146c2e;
+  --chrome-accent-soft: #c4eed0;
+  --chrome-accent-text: #072711;
+}
+
+.theme-lavender {
+  --chrome-frame: #e3d7f8;
+  --chrome-frame-inactive: #ece5f7;
+  --chrome-omnibox: #f2edf9;
+  --chrome-omnibox-hover: #e5ddf4;
+  --chrome-tab-hover: #d4c3f3;
+  --chrome-accent: #6236b3;
+  --chrome-accent-soft: #e9ddff;
+  --chrome-accent-text: #22005d;
+}
+
+.theme-graphite {
+  --chrome-frame: #dfe3e7;
+  --chrome-frame-inactive: #eaedf0;
+  --chrome-omnibox: #f1f3f4;
+  --chrome-omnibox-hover: #e6e8ea;
+  --chrome-tab-hover: #cfd5da;
+  --chrome-accent: #1a73e8;
+  --chrome-accent-soft: #d2e3fc;
+  --chrome-accent-text: #041e49;
+}
+
+.theme-terracotta {
+  --chrome-frame: #f7dcd1;
+  --chrome-frame-inactive: #f6e7e1;
+  --chrome-omnibox: #f9efeb;
+  --chrome-omnibox-hover: #f1dfd8;
+  --chrome-tab-hover: #efcabd;
+  --chrome-accent: #a63d20;
+  --chrome-accent-soft: #ffdbd0;
+  --chrome-accent-text: #3a0b01;
+}
+
+.theme-sky {
+  --chrome-frame: #cbeaf4;
+  --chrome-frame-inactive: #dfeff5;
+  --chrome-omnibox: #e8f4f8;
+  --chrome-omnibox-hover: #d7ebf2;
+  --chrome-tab-hover: #b6dfec;
+  --chrome-accent: #006684;
+  --chrome-accent-soft: #c1e8f7;
+  --chrome-accent-text: #001f2a;
+}
+
+.dark {
+  --chrome-frame: #1f2020;
+  --chrome-frame-inactive: #181919;
+  --chrome-toolbar: #35363a;
+  --chrome-omnibox: #202124;
+  --chrome-omnibox-hover: #292a2d;
+  --chrome-omnibox-focus: #202124;
+  --chrome-surface: #28292c;
+  --chrome-surface-hover: #35363a;
+  --chrome-border: rgba(255, 255, 255, 0.1);
+  --chrome-border-strong: rgba(255, 255, 255, 0.18);
+  --chrome-text: #e8eaed;
+  --chrome-text-muted: #9aa0a6;
+  --chrome-accent: #a8c7fa;
+  --chrome-accent-soft: #0842a0;
+  --chrome-accent-text: #d3e3fd;
+  --chrome-tab-hover: #2d2e31;
+  --chrome-divider: rgba(255, 255, 255, 0.16);
+  --chrome-menu-bg: #292a2d;
+  --chrome-menu-hover: #3c4043;
+  --chrome-page-bg: #202124;
+  --chrome-ntp-card: #303134;
+  --chrome-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.dark.theme-sage {
+  --chrome-frame: #1d2620;
+  --chrome-toolbar: #2d3830;
+  --chrome-omnibox: #1b221d;
+  --chrome-tab-hover: #28332b;
+  --chrome-accent: #8ad3a0;
+  --chrome-accent-soft: #1b4d2a;
+}
+
+.dark.theme-lavender {
+  --chrome-frame: #241f2d;
+  --chrome-toolbar: #342f40;
+  --chrome-omnibox: #1f1b26;
+  --chrome-tab-hover: #2d2737;
+  --chrome-accent: #cfbcfd;
+  --chrome-accent-soft: #4b2d83;
+}
+
+.dark.theme-terracotta {
+  --chrome-frame: #2a1f1c;
+  --chrome-toolbar: #3b2d29;
+  --chrome-omnibox: #231a18;
+  --chrome-tab-hover: #332724;
+  --chrome-accent: #ffb5a0;
+  --chrome-accent-soft: #6c2712;
+}
+
+.dark.theme-sky {
+  --chrome-frame: #1a2529;
+  --chrome-toolbar: #29383e;
+  --chrome-omnibox: #172125;
+  --chrome-tab-hover: #243136;
+  --chrome-accent: #7bd0ed;
+  --chrome-accent-soft: #004e66;
+}
+
+.incognito {
+  --chrome-frame: #1c1d1e;
+  --chrome-frame-inactive: #161718;
+  --chrome-toolbar: #323437;
+  --chrome-omnibox: #202124;
+  --chrome-omnibox-hover: #292a2d;
+  --chrome-omnibox-focus: #202124;
+  --chrome-surface: #28292c;
+  --chrome-surface-hover: #383a3e;
+  --chrome-border: rgba(255, 255, 255, 0.12);
+  --chrome-border-strong: rgba(255, 255, 255, 0.22);
+  --chrome-text: #e8eaed;
+  --chrome-text-muted: #9aa0a6;
+  --chrome-accent: #c2e7ff;
+  --chrome-accent-soft: #3c4043;
+  --chrome-accent-text: #ffffff;
+  --chrome-tab-hover: #2b2c2f;
+  --chrome-divider: rgba(255, 255, 255, 0.16);
+  --chrome-menu-bg: #2b2c2f;
+  --chrome-menu-hover: #3e4044;
+  --chrome-page-bg: #28292c;
+  --chrome-ntp-card: #35363a;
+  --chrome-shadow: 0 2px 8px rgba(0, 0, 0, 0.48), 0 12px 30px rgba(0, 0, 0, 0.56);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--chrome-frame);
+  color: var(--chrome-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mat-icon-outlined {
+  font-family: 'Material Icons Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Chrome-style thin loading progress animation */
+@keyframes chrome-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(35%) scaleX(0.55);
+  }
+  100% {
+    transform: translateX(130%) scaleX(0.25);
+  }
+}
+
+.chrome-loading-bar {
+  animation: chrome-indeterminate 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Custom sleek scrollbars matching Chrome */
+.chrome-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.chrome-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chrome-scroll::-webkit-scrollbar-thumb {
+  background: rgba(128, 134, 139, 0.35);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.chrome-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 134, 139, 0.58);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth focus rings for a11y */
+:focus-visible {
+  outline: 2px solid var(--chrome-accent);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome-loading-bar,
+  .animate-spin {
+    animation: none !important;
+  }
+}
+
+/* Tab strip concave ear masks */
+.tab-ear-left {
+  background: radial-gradient(circle at 0 0, transparent 9.5px, var(--chrome-toolbar) 10px);
+}
+
+.tab-ear-right {
+  background: radial-gradient(circle at 100% 0, transparent 9.5px, var(--chrome-toolbar) 10px);
+}
+
+/* Popover entrance animation */
+@keyframes chrome-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chrome-pop {
+  animation: chrome-pop 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top center;
+}
+
+@keyframes chrome-drawer {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.chrome-drawer {
+  animation: chrome-drawer 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}

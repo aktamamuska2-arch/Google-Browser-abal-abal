@@ -1,0 +1,582 @@
+ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+14:59:31.119
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:21.206
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:21.416
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:22.062
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:22.150
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:22.251
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:22.310
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:22.418
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:22.515
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:22.685
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:22.866
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:22.872
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:23.598
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:27.866
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:27.873
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:28.833
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:28.926
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:29.054
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:29.067
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:29.232
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:29.359
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:29.428
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:29.493
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:29.647
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:29.810
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:29.814
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:29.885
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:29.946
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:32.779
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:37.208
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:38.002
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:38.157
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:38.307
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:38.550
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:40.114
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:40.455
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:41.500
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 
+15:05:43.396
+App
+Error
+ ERROR
+  Error: NG0600: Writing to signals is not allowed in a `computed`
+    at https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:18677:11
+    at throwInvalidWriteToSignalError (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:351:3)
+    at signalSetFn (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:379:5)
+    at getter.set2 [as set] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:369:30)
+    at FaviconBadge.faviconSrc.ngDevMode.debugName [as computation] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1447:17)
+    at Object.producerRecomputeValue (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:328:25)
+    at producerUpdateValueVersion (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:129:8)
+    at _FaviconBadge.computed2 [as faviconSrc] (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:291:5)
+    at FaviconBadge_Template (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/main.js:1465:130)
+    at executeTemplate (https://ais-dev-vygfqn5rzngey2ehloaiob-59637138686.asia-southeast1.run.app/@fs/app/applet/.angular/cache/21.2.34/app/vite/deps/chunk-UCWJUBPL.js?v=bf863094:11578:5) 

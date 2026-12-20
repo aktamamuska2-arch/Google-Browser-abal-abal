@@ -1,0 +1,989 @@
+<div class="h-screen w-screen flex flex-col overflow-hidden bg-[var(--chrome-frame)] text-[var(--chrome-text)]">
+  <!-- ================= 1. CHROME TAB STRIP ================= -->
+  <div
+    class="h-[42px] shrink-0 flex items-end pl-2 pr-2 pt-2 gap-0.5 select-none relative z-30"
+    style="background-color: var(--chrome-frame);"
+  >
+    <!-- Tab Search Button (far left chevron like Chrome Refresh 2023+) -->
+    <div class="relative mb-1.5 mr-1 shrink-0">
+      <button
+        type="button"
+        (click)="toggleTabSearch($event)"
+        class="w-[28px] h-[28px] rounded-[9px] flex items-center justify-center bg-black/[0.06] dark:bg-white/[0.1] hover:bg-black/[0.12] dark:hover:bg-white/[0.18] transition-colors cursor-pointer"
+        title="Telusuri tab"
+        aria-label="Telusuri tab"
+      >
+        <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">keyboard_arrow_down</mat-icon>
+      </button>
+
+      @if (tabSearchOpen()) {
+        <div
+          class="chrome-pop absolute left-0 top-9 w-[310px] rounded-2xl bg-[var(--chrome-menu-bg)] border border-[var(--chrome-border)] shadow-xl overflow-hidden z-50"
+          role="dialog"
+          tabindex="-1"
+          (click)="$event.stopPropagation()"
+          (keydown)="$event.stopPropagation()"
+        >
+          <div class="flex items-center gap-2 px-3 py-2.5 border-b border-[var(--chrome-border)]">
+            <mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">search</mat-icon>
+            <input
+              [formControl]="tabSearchCtrl"
+              type="text"
+              placeholder="Telusuri tab..."
+              class="flex-1 bg-transparent text-[13px] outline-none min-w-0"
+            />
+          </div>
+          <div class="max-h-[320px] overflow-y-auto chrome-scroll p-1.5">
+            <p class="px-2.5 py-1 text-[11px] font-medium text-[var(--chrome-text-muted)]">Tab terbuka</p>
+            @for (t of filteredOpenTabs(); track t.id) {
+              <div class="group flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-[var(--chrome-menu-hover)]">
+                <button
+                  type="button"
+                  (click)="store.selectTab(t.id); tabSearchOpen.set(false)"
+                  class="flex-1 min-w-0 flex items-center gap-2.5 text-left cursor-pointer"
+                >
+                  <app-favicon-badge [url]="t.url" [size]="15" [incognito]="t.incognito" />
+                  <span class="text-[13px] truncate">{{ t.title }}</span>
+                </button>
+                <button
+                  type="button"
+                  (click)="store.closeTab(t.id)"
+                  class="opacity-0 group-hover:opacity-100 w-5 h-5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 flex items-center justify-center cursor-pointer"
+                  aria-label="Tutup tab"
+                >
+                  <mat-icon class="!text-[13px] !w-[13px] !h-[13px]">close</mat-icon>
+                </button>
+              </div>
+            }
+
+            @if (store.closedTabs().length > 0 && !store.incognitoMode()) {
+              <p class="px-2.5 pt-3 pb-1 text-[11px] font-medium text-[var(--chrome-text-muted)]">Baru saja ditutup</p>
+              @for (c of store.closedTabs().slice(0, 5); track c.closedAt) {
+                <button
+                  type="button"
+                  (click)="store.newTab(c.url); tabSearchOpen.set(false)"
+                  class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-[var(--chrome-menu-hover)] text-left cursor-pointer"
+                >
+                  <app-favicon-badge [url]="c.url" [size]="15" />
+                  <span class="text-[13px] truncate">{{ c.title }}</span>
+                </button>
+              }
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Scrollable Tabs Track -->
+    <div class="flex-1 flex items-end min-w-0 overflow-x-auto no-scrollbar gap-[2px] h-full">
+      @for (tab of store.currentTabs(); track tab.id; let idx = $index) {
+        @let isActive = tab.id === store.currentActiveTabId();
+        @let grp = getTabGroup(tab.groupId);
+
+        @if (grp && isFirstInGroup(idx)) {
+          <button
+            type="button"
+            (click)="store.toggleGroupCollapsed(grp.id)"
+            class="mb-[6px] mx-1 px-2 h-[22px] rounded-md text-[11px] font-medium text-white shrink-0 flex items-center gap-1 cursor-pointer transition-opacity hover:opacity-90"
+            [style.backgroundColor]="getGroupColorHex(grp.color)"
+            [title]="grp.collapsed ? 'Luaskan grup' : 'Ciutkan grup'"
+          >
+            <span class="truncate max-w-[90px]">{{ grp.title }}</span>
+          </button>
+        }
+
+        @if (!isTabHiddenByGroup(tab)) {
+          <div
+            draggable="true"
+            (dragstart)="onTabDragStart(tab.id, $event)"
+            (dragover)="onTabDragOver(tab.id, $event)"
+            (drop)="onTabDrop(tab.id, $event)"
+            (dragend)="onTabDragEnd()"
+            (auxclick)="onTabAuxClick(tab.id, $event)"
+            (contextmenu)="onTabContextMenu(tab, $event)"
+            class="group relative flex items-center h-[34px] shrink-0 transition-colors cursor-pointer"
+            [class.w-[44px]]="tab.pinned"
+            [class.flex-1]="!tab.pinned"
+            [class.min-w-[92px]]="!tab.pinned"
+            [class.max-w-[238px]]="!tab.pinned"
+            [class.z-10]="isActive"
+            [class.opacity-60]="dragOverTabId() === tab.id"
+          >
+            <!-- Group top underline -->
+            @if (grp) {
+              <span
+                class="absolute top-0 left-2 right-2 h-[2.5px] rounded-full z-20"
+                [style.backgroundColor]="getGroupColorHex(grp.color)"
+              ></span>
+            }
+
+            <!-- Concave rounded shoulder ears on Active Tab (Signature Chrome!) -->
+            @if (isActive) {
+              <span class="tab-ear-left pointer-events-none absolute -left-[10px] bottom-0 w-[10px] h-[10px]"></span>
+              <span class="tab-ear-right pointer-events-none absolute -right-[10px] bottom-0 w-[10px] h-[10px]"></span>
+            }
+
+            <div
+              class="w-full h-full flex items-center gap-2 px-2.5 transition-colors relative"
+              [class.rounded-t-[10px]]="isActive"
+              [class.bg-[var(--chrome-toolbar)]]="isActive"
+              [class.rounded-[9px]]="!isActive"
+              [class.mb-[3px]]="!isActive"
+              [class.h-[28px]]="!isActive"
+              [class.hover:bg-[var(--chrome-tab-hover)]]="!isActive"
+              [class.justify-center]="tab.pinned"
+              (click)="store.selectTab(tab.id)"
+              role="tab"
+              [attr.aria-selected]="isActive"
+              tabindex="0"
+              (keydown.enter)="store.selectTab(tab.id)"
+            >
+              <!-- Vertical separator between inactive tabs -->
+              @if (!isActive && idx > 0 && store.currentTabs()[idx - 1].id !== store.currentActiveTabId()) {
+                <span class="pointer-events-none absolute -left-[1px] top-1.5 bottom-1.5 w-[1px] bg-[var(--chrome-divider)] group-hover:opacity-0"></span>
+              }
+
+              <!-- Loading spinner OR favicon -->
+              @if (tab.loading) {
+                <span class="w-4 h-4 rounded-full border-2 border-[var(--chrome-accent)] border-t-transparent animate-spin shrink-0"></span>
+              } @else {
+                <app-favicon-badge [url]="tab.url" [size]="16" [incognito]="tab.incognito" />
+              }
+
+              @if (!tab.pinned) {
+                <span class="flex-1 min-w-0 text-[12px] truncate leading-none">{{ tab.title }}</span>
+
+                @if (tab.muted) {
+                  <button
+                    type="button"
+                    (click)="store.toggleMuteTab(tab.id); $event.stopPropagation()"
+                    class="w-[18px] h-[18px] rounded-full hover:bg-black/10 dark:hover:bg-white/15 flex items-center justify-center shrink-0"
+                    title="Bunyikan situs"
+                  >
+                    <mat-icon class="!text-[13px] !w-[13px] !h-[13px]">volume_off</mat-icon>
+                  </button>
+                }
+
+                <button
+                  type="button"
+                  (click)="store.closeTab(tab.id); $event.stopPropagation()"
+                  class="w-[18px] h-[18px] rounded-full flex items-center justify-center shrink-0 hover:bg-black/10 dark:hover:bg-white/15 transition-opacity cursor-pointer"
+                  [class.opacity-100]="isActive"
+                  [class.opacity-0]="!isActive"
+                  [class.group-hover:opacity-100]="!isActive"
+                  title="Tutup (Ctrl+W)"
+                  aria-label="Tutup tab"
+                >
+                  <mat-icon class="!text-[14px] !w-[14px] !h-[14px]">close</mat-icon>
+                </button>
+              }
+            </div>
+          </div>
+        }
+      }
+
+      <!-- New Tab (+) Button immediately following last tab -->
+      <button
+        type="button"
+        (click)="store.newTab(); focusOmnibox()"
+        class="w-[28px] h-[28px] mb-[4px] ml-1 rounded-full flex items-center justify-center shrink-0 hover:bg-black/[0.08] dark:hover:bg-white/[0.12] transition-colors cursor-pointer"
+        title="Tab baru (Ctrl+T)"
+        aria-label="Tab baru"
+      >
+        <mat-icon class="!text-[19px] !w-[19px] !h-[19px]">add</mat-icon>
+      </button>
+    </div>
+
+    <!-- Right-side Window Chrome Controls -->
+    <div class="hidden sm:flex items-center gap-0.5 mb-1.5 ml-2 shrink-0 text-[var(--chrome-text)]">
+      @if (store.incognitoMode()) {
+        <span class="mr-2 px-2.5 py-0.5 rounded-full bg-[#3c4043] text-[#e8eaed] text-[11px] font-medium flex items-center gap-1">
+          <mat-icon class="!text-[13px] !w-[13px] !h-[13px]">visibility_off</mat-icon>
+          <span>Samaran</span>
+        </span>
+      }
+      <button
+        type="button"
+        (click)="store.showToast('Gunakan tombol layar penuh untuk menyesuaikan jendela')"
+        class="w-7 h-7 rounded-full hover:bg-black/10 dark:hover:bg-white/10 flex items-center justify-center cursor-pointer"
+        title="Minimalkan"
+        aria-label="Minimalkan"
+      >
+        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">remove</mat-icon>
+      </button>
+      <button
+        type="button"
+        (click)="store.toggleFullscreen()"
+        class="w-7 h-7 rounded-full hover:bg-black/10 dark:hover:bg-white/10 flex items-center justify-center cursor-pointer"
+        title="Layar penuh"
+        aria-label="Layar penuh"
+      >
+        <mat-icon class="!text-[14px] !w-[14px] !h-[14px]">crop_square</mat-icon>
+      </button>
+      @if (store.incognitoMode()) {
+        <button
+          type="button"
+          (click)="store.exitIncognito()"
+          class="w-7 h-7 rounded-full hover:bg-red-600 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+          title="Tutup jendela Samaran"
+          aria-label="Tutup jendela Samaran"
+        >
+          <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">close</mat-icon>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- ================= 2. CHROME MAIN TOOLBAR ================= -->
+  <div
+    class="h-[46px] shrink-0 flex items-center gap-1.5 px-2.5 bg-[var(--chrome-toolbar)] relative z-20"
+    [class.border-b]="!store.settings().showBookmarkBar"
+    [class.border-[var(--chrome-border)]]="!store.settings().showBookmarkBar"
+  >
+    <!-- Navigation Controls -->
+    <button
+      type="button"
+      (click)="store.goBack()"
+      [disabled]="!store.canGoBack()"
+      class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--chrome-menu-hover)] disabled:opacity-30 transition-colors cursor-pointer shrink-0"
+      title="Kembali (Alt+←)"
+      aria-label="Kembali"
+    >
+      <mat-icon class="!text-[19px] !w-[19px] !h-[19px]">arrow_back</mat-icon>
+    </button>
+
+    <button
+      type="button"
+      (click)="store.goForward()"
+      [disabled]="!store.canGoForward()"
+      class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--chrome-menu-hover)] disabled:opacity-30 transition-colors cursor-pointer shrink-0"
+      title="Maju (Alt+→)"
+      aria-label="Maju"
+    >
+      <mat-icon class="!text-[19px] !w-[19px] !h-[19px]">arrow_forward</mat-icon>
+    </button>
+
+    <button
+      type="button"
+      (click)="activeTab()?.loading ? store.stopLoading() : store.reloadTab()"
+      class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--chrome-menu-hover)] transition-colors cursor-pointer shrink-0"
+      [title]="activeTab()?.loading ? 'Hentikan' : 'Muat ulang (Ctrl+R)'"
+      [attr.aria-label]="activeTab()?.loading ? 'Hentikan' : 'Muat ulang'"
+    >
+      <mat-icon class="!text-[19px] !w-[19px] !h-[19px]">{{ activeTab()?.loading ? 'close' : 'refresh' }}</mat-icon>
+    </button>
+
+    @if (store.settings().showHomeButton) {
+      <button
+        type="button"
+        (click)="store.navigate('chrome://newtab')"
+        class="w-8 h-8 rounded-full hidden sm:flex items-center justify-center hover:bg-[var(--chrome-menu-hover)] transition-colors cursor-pointer shrink-0"
+        title="Beranda"
+        aria-label="Beranda"
+      >
+        <mat-icon class="!text-[19px] !w-[19px] !h-[19px]">home</mat-icon>
+      </button>
+    }
+
+    <!-- Signature Chrome Omnibox -->
+    <div class="relative flex-1 min-w-0 mx-1">
+      <form
+        (submit)="submitOmnibox($event)"
+        class="h-[34px] rounded-full flex items-center px-1.5 gap-1 transition-all border"
+        [class.bg-[var(--chrome-omnibox)]]="!omniboxFocused()"
+        [class.hover:bg-[var(--chrome-omnibox-hover)]]="!omniboxFocused()"
+        [class.border-transparent]="!omniboxFocused()"
+        [class.bg-[var(--chrome-omnibox-focus)]]="omniboxFocused()"
+        [class.border-[var(--chrome-accent)]]="omniboxFocused()"
+        [class.shadow-md]="omniboxFocused()"
+        [class.rounded-b-none]="omniboxFocused() && omniboxSuggestions().length > 0"
+        [class.rounded-t-[18px]]="omniboxFocused() && omniboxSuggestions().length > 0"
+      >
+        <!-- Leading Site Info / Tune Icon -->
+        <button
+          type="button"
+          (click)="toggleSiteInfo($event)"
+          class="w-[26px] h-[26px] rounded-full flex items-center justify-center shrink-0 hover:bg-black/8 dark:hover:bg-white/12 text-[var(--chrome-text)] cursor-pointer"
+          title="Lihat informasi situs"
+          aria-label="Lihat informasi situs"
+        >
+          @if (omniboxFocused()) {
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px] text-[var(--chrome-text-muted)]">search</mat-icon>
+          } @else if (activeIsNewTab()) {
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px] text-[var(--chrome-text-muted)]">search</mat-icon>
+          } @else if (activeIsInternal()) {
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px] text-[var(--chrome-text-muted)]">info</mat-icon>
+          } @else {
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">tune</mat-icon>
+          }
+        </button>
+
+        <!-- Formatted URL display when unfocused, real input when focused -->
+        <div class="relative flex-1 min-w-0 h-full flex items-center">
+          @if (!omniboxFocused() && !activeIsNewTab()) {
+            <button
+              type="button"
+              (click)="focusOmnibox()"
+              class="w-full h-full text-left flex items-center text-[13px] truncate cursor-text"
+            >
+              @if (displayParts().protocol === 'chrome://') {
+                <span class="text-[var(--chrome-text-muted)]">chrome://</span>
+                <span class="text-[var(--chrome-text)]">{{ displayParts().host }}</span>
+              } @else {
+                <span class="text-[var(--chrome-text)] font-medium">{{ displayParts().host }}</span>
+                <span class="text-[var(--chrome-text-muted)] truncate">{{ displayParts().path }}</span>
+              }
+            </button>
+          }
+          <input
+            #omniboxInput
+            [formControl]="omniboxCtrl"
+            (focus)="omniboxFocused.set(true)"
+            (blur)="onOmniboxBlur()"
+            (keydown)="onOmniboxKeydown($event)"
+            type="text"
+            autocomplete="off"
+            placeholder="Telusuri di Google atau ketik URL"
+            class="bg-transparent text-[13px] text-[var(--chrome-text)] placeholder:text-[var(--chrome-text-muted)] outline-none min-w-0"
+            [class.w-full]="omniboxFocused() || activeIsNewTab()"
+            [class.h-full]="omniboxFocused() || activeIsNewTab()"
+            [class.sr-only]="!omniboxFocused() && !activeIsNewTab()"
+          />
+        </div>
+
+        <!-- Trailing Omnibox Actions -->
+        @if (!activeIsInternal() && !omniboxFocused()) {
+          <button
+            type="button"
+            (click)="store.toggleReaderMode()"
+            class="w-[26px] h-[26px] rounded-full flex items-center justify-center shrink-0 hover:bg-black/8 dark:hover:bg-white/12 transition-colors cursor-pointer"
+            [class.text-[var(--chrome-accent)]]="activeTab()?.readerMode"
+            [class.bg-[var(--chrome-accent-soft)]]="activeTab()?.readerMode"
+            [class.text-[var(--chrome-text-muted)]]="!activeTab()?.readerMode"
+            title="Mode Baca"
+            aria-label="Mode Baca"
+          >
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">auto_stories</mat-icon>
+          </button>
+        }
+
+        @if (store.settings().zoomLevel !== 100) {
+          <button
+            type="button"
+            (click)="store.resetZoom()"
+            class="px-2 h-[22px] rounded-full text-[11px] font-medium tabular-nums bg-black/8 dark:bg-white/12 hover:bg-black/15 cursor-pointer shrink-0"
+            title="Reset zoom ke 100%"
+          >{{ store.settings().zoomLevel }}%</button>
+        }
+
+        @if (!activeIsNewTab() && !omniboxFocused()) {
+          <button
+            type="button"
+            (click)="store.copyCurrentUrl()"
+            class="w-[26px] h-[26px] hidden sm:flex rounded-full items-center justify-center shrink-0 hover:bg-black/8 dark:hover:bg-white/12 text-[var(--chrome-text-muted)] cursor-pointer"
+            title="Salin link"
+            aria-label="Salin link"
+          >
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">link</mat-icon>
+          </button>
+          <button
+            type="button"
+            (click)="openBookmarkPopover($event)"
+            class="w-[26px] h-[26px] rounded-full flex items-center justify-center shrink-0 hover:bg-black/8 dark:hover:bg-white/12 cursor-pointer"
+            [class.text-[var(--chrome-accent)]]="store.activeTabIsBookmarked()"
+            [class.text-[var(--chrome-text-muted)]]="!store.activeTabIsBookmarked()"
+            [title]="store.activeTabIsBookmarked() ? 'Edit bookmark ini' : 'Bookmark tab ini (Ctrl+D)'"
+            aria-label="Bookmark tab ini"
+          >
+            <mat-icon class="!text-[17px] !w-[17px] !h-[17px]">{{ store.activeTabIsBookmarked() ? 'star' : 'star_border' }}</mat-icon>
+          </button>
+        }
+      </form>
+
+      <!-- Site Info Popover -->
+      @if (siteInfoOpen()) {
+        <div
+          class="chrome-pop absolute left-0 top-[40px] w-[300px] rounded-2xl bg-[var(--chrome-menu-bg)] border border-[var(--chrome-border)] shadow-xl p-4 z-50 space-y-3"
+          role="dialog"
+          tabindex="-1"
+          (click)="$event.stopPropagation()"
+          (keydown)="$event.stopPropagation()"
+        >
+          @if (activeIsInternal()) {
+            <div class="flex items-center gap-2.5">
+              <mat-icon class="text-[var(--chrome-accent)]">verified_user</mat-icon>
+              <div>
+                <p class="text-[13px] font-medium">Halaman Chrome aman</p>
+                <p class="text-[12px] text-[var(--chrome-text-muted)]">Anda sedang melihat halaman internal browser.</p>
+              </div>
+            </div>
+          } @else {
+            <div class="flex items-start gap-2.5">
+              <mat-icon class="text-emerald-600 dark:text-emerald-400 shrink-0">lock</mat-icon>
+              <div class="min-w-0">
+                <p class="text-[13px] font-medium truncate">{{ activeDomain() }}</p>
+                <p class="text-[12px] text-[var(--chrome-text-muted)]">Dimuat melalui proxy terisolasi (sandbox).</p>
+              </div>
+            </div>
+            <div class="border-t border-[var(--chrome-border)] pt-2.5 space-y-1">
+              <button
+                type="button"
+                (click)="store.toggleReaderMode(); siteInfoOpen.set(false)"
+                class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[var(--chrome-menu-hover)] text-[13px] cursor-pointer"
+              >
+                <span class="flex items-center gap-2">
+                  <mat-icon class="!text-[17px] !w-[17px] !h-[17px]">auto_stories</mat-icon>
+                  <span>Mode Baca</span>
+                </span>
+                <span class="text-[12px] text-[var(--chrome-accent)]">{{ activeTab()?.readerMode ? 'Aktif' : 'Nonaktif' }}</span>
+              </button>
+              <button
+                type="button"
+                (click)="store.reloadTab(); siteInfoOpen.set(false)"
+                class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--chrome-menu-hover)] text-[13px] cursor-pointer"
+              >
+                <mat-icon class="!text-[17px] !w-[17px] !h-[17px]">refresh</mat-icon>
+                <span>Muat ulang halaman</span>
+              </button>
+              <button
+                type="button"
+                (click)="store.saveCurrentPage(); siteInfoOpen.set(false)"
+                class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--chrome-menu-hover)] text-[13px] cursor-pointer"
+              >
+                <mat-icon class="!text-[17px] !w-[17px] !h-[17px]">download</mat-icon>
+                <span>Simpan halaman (HTML)</span>
+              </button>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Bookmark Edit Popover -->
+      @if (bookmarkPopoverOpen()) {
+        <div
+          class="chrome-pop absolute right-0 top-[40px] w-[300px] rounded-2xl bg-[var(--chrome-menu-bg)] border border-[var(--chrome-border)] shadow-xl p-4 z-50"
+          role="dialog"
+          tabindex="-1"
+          (click)="$event.stopPropagation()"
+          (keydown)="$event.stopPropagation()"
+        >
+          <h3 class="text-[14px] font-semibold mb-3">Bookmark ditambahkan</h3>
+          <form [formGroup]="bookmarkForm" (ngSubmit)="saveBookmarkPopover()" class="space-y-3">
+            <div>
+              <label for="pop-bm-title" class="block text-[11px] text-[var(--chrome-text-muted)] mb-1">Nama</label>
+              <input id="pop-bm-title" formControlName="title" type="text" class="w-full px-3 py-1.5 rounded-lg bg-[var(--chrome-omnibox)] text-[13px] border border-[var(--chrome-border)] outline-none focus:border-[var(--chrome-accent)]" />
+            </div>
+            <div>
+              <label for="pop-bm-folder" class="block text-[11px] text-[var(--chrome-text-muted)] mb-1">Folder</label>
+              <select id="pop-bm-folder" formControlName="folder" class="w-full px-3 py-1.5 rounded-lg bg-[var(--chrome-omnibox)] text-[13px] border border-[var(--chrome-border)] outline-none">
+                <option value="bar">Bilah bookmark</option>
+                <option value="other">Bookmark lainnya</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                (click)="removeCurrentBookmark()"
+                class="px-3 py-1 rounded-full text-[12px] font-medium border border-[var(--chrome-border-strong)] hover:bg-[var(--chrome-menu-hover)] cursor-pointer"
+              >Hapus</button>
+              <button
+                type="submit"
+                class="px-4 py-1 rounded-full text-[12px] font-medium bg-[var(--chrome-accent)] text-white dark:text-[#041e49] cursor-pointer"
+              >Selesai</button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- Omnibox Autocomplete Dropdown -->
+      @if (omniboxFocused() && omniboxSuggestions().length > 0) {
+        <div class="absolute left-0 right-0 top-[34px] bg-[var(--chrome-omnibox-focus)] border-x border-b border-[var(--chrome-accent)] rounded-b-[18px] shadow-xl overflow-hidden py-1.5 z-50">
+          @for (item of omniboxSuggestions(); track item.value + item.kind; let idx = $index) {
+            <button
+              type="button"
+              (mousedown)="pickOmniboxSuggestion(item)"
+              class="w-full flex items-center gap-3 px-3.5 py-2 text-left text-[13px] transition-colors cursor-pointer"
+              [class.bg-[var(--chrome-accent-soft)]]="omniboxActiveIdx() === idx"
+              [class.hover:bg-[var(--chrome-menu-hover)]]="omniboxActiveIdx() !== idx"
+            >
+              @if (item.kind === 'url') {
+                <mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-[var(--chrome-accent)]">public</mat-icon>
+              } @else if (item.kind === 'bookmark') {
+                <mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-[var(--chrome-accent)]">star</mat-icon>
+              } @else if (item.kind === 'history') {
+                <mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-[var(--chrome-text-muted)]">history</mat-icon>
+              } @else {
+                <mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-[var(--chrome-text-muted)]">search</mat-icon>
+              }
+              <span class="truncate font-medium">{{ item.label }}</span>
+              @if (item.sublabel) {
+                <span class="text-[12px] text-[var(--chrome-text-muted)] truncate">— {{ item.sublabel }}</span>
+              }
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Right Toolbar Actions -->
+    <div class="flex items-center gap-0.5 shrink-0">
+      <!-- Extensions Puzzle -->
+      <div class="relative">
+        <button
+          type="button"
+          (click)="toggleExtensions($event)"
+          class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--chrome-menu-hover)] transition-colors cursor-pointer relative"
+          title="Ekstensi"
+          aria-label="Ekstensi"
+        >
+          <mat-icon class="!text-[19px] !w-[19px] !h-[19px]">extension</mat-icon>
+        </button>
+
+        @if (extensionsOpen()) {
+          <div
+            class="chrome-pop absolute right-0 top-10 w-[290px] rounded-2xl bg-[var(--chrome-menu-bg)] border border-[var(--chrome-border)] shadow-xl p-3 z-50"
+            role="dialog"
+            tabindex="-1"
+            (click)="$event.stopPropagation()"
+            (keydown)="$event.stopPropagation()"
+          >
+            <div class="px-2 pb-2 mb-1 border-b border-[var(--chrome-border)] flex items-center justify-between">
+              <span class="text-[14px] font-semibold">Ekstensi</span>
+              <span class="text-[11px] text-[var(--chrome-text-muted)] tabular-nums">{{ activeExtensionCount() }} aktif</span>
+            </div>
+            <div class="space-y-1">
+              <button
+                type="button"
+                (click)="store.toggleExtension('adblock')"
+                class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-[var(--chrome-menu-hover)] text-left cursor-pointer"
+              >
+                <span class="flex items-center gap-2.5">
+                  <mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-emerald-600">shield</mat-icon>
+                  <span>
+                    <span class="block text-[13px] font-medium">Pemblokir Iklan</span>
+                    <span class="block text-[11px] text-[var(--chrome-text-muted)]">Saring skrip & banner iklan</span>
+                  </span>
+                </span>
+                <span class="text-[11px] font-medium" [class.text-emerald-600]="store.extensions().adblock" [class.text-[var(--chrome-text-muted)]]="!store.extensions().adblock">
+                  {{ store.extensions().adblock ? 'Aktif' : 'Mati' }}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                (click)="store.toggleExtension('darkPages')"
+                class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-[var(--chrome-menu-hover)] text-left cursor-pointer"
+              >
+                <span class="flex items-center gap-2.5">
+                  <mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-accent)]">dark_mode</mat-icon>
+                  <span>
+                    <span class="block text-[13px] font-medium">Mode Gelap Web</span>
+                    <span class="block text-[11px] text-[var(--chrome-text-muted)]">Gelapkan situs yang terang</span>
+                  </span>
+                </span>
+                <span class="text-[11px] font-medium" [class.text-[var(--chrome-accent)]]="store.extensions().darkPages" [class.text-[var(--chrome-text-muted)]]="!store.extensions().darkPages">
+                  {{ store.extensions().darkPages ? 'Aktif' : 'Mati' }}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                (click)="store.toggleExtension('autoReader')"
+                class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-[var(--chrome-menu-hover)] text-left cursor-pointer"
+              >
+                <span class="flex items-center gap-2.5">
+                  <mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-amber-600">auto_stories</mat-icon>
+                  <span>
+                    <span class="block text-[13px] font-medium">Baca Cepat Otomatis</span>
+                    <span class="block text-[11px] text-[var(--chrome-text-muted)]">Tampilan artikel bersih</span>
+                  </span>
+                </span>
+                <span class="text-[11px] font-medium" [class.text-amber-600]="store.extensions().autoReader" [class.text-[var(--chrome-text-muted)]]="!store.extensions().autoReader">
+                  {{ store.extensions().autoReader ? 'Aktif' : 'Mati' }}
+                </span>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Downloads Popover -->
+      <div class="relative hidden sm:block">
+        <button
+          type="button"
+          (click)="toggleDownloads($event)"
+          class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--chrome-menu-hover)] transition-colors cursor-pointer"
+          title="Download (Ctrl+J)"
+          aria-label="Download"
+        >
+          <mat-icon class="!text-[19px] !w-[19px] !h-[19px]">download</mat-icon>
+        </button>
+
+        @if (downloadsOpen()) {
+          <div
+            class="chrome-pop absolute right-0 top-10 w-[300px] rounded-2xl bg-[var(--chrome-menu-bg)] border border-[var(--chrome-border)] shadow-xl p-3 z-50"
+            role="dialog"
+            tabindex="-1"
+            (click)="$event.stopPropagation()"
+            (keydown)="$event.stopPropagation()"
+          >
+            <div class="flex items-center justify-between px-2 pb-2 border-b border-[var(--chrome-border)]">
+              <span class="text-[14px] font-semibold">Download terbaru</span>
+              <button
+                type="button"
+                (click)="openInternal('chrome://downloads')"
+                class="text-[12px] text-[var(--chrome-accent)] hover:underline cursor-pointer"
+              >Lihat semua</button>
+            </div>
+            @if (store.downloads().length === 0) {
+              <p class="px-2 py-5 text-center text-[12px] text-[var(--chrome-text-muted)]">Belum ada file yang diunduh.</p>
+            } @else {
+              <div class="mt-1 space-y-1">
+                @for (dl of store.downloads().slice(0, 4); track dl.id) {
+                  <button
+                    type="button"
+                    (click)="store.navigate(dl.url); downloadsOpen.set(false)"
+                    class="w-full flex items-center gap-2.5 px-2 py-2 rounded-xl hover:bg-[var(--chrome-menu-hover)] text-left cursor-pointer"
+                  >
+                    <app-favicon-badge [url]="dl.url" [size]="16" />
+                    <span class="min-w-0 flex-1">
+                      <span class="block text-[13px] truncate">{{ dl.filename }}</span>
+                      <span class="block text-[11px] text-[var(--chrome-text-muted)] truncate">{{ dl.domain }}</span>
+                    </span>
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Profile Avatar -->
+      <div class="relative">
+        <button
+          type="button"
+          (click)="toggleProfile($event)"
+          class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--chrome-menu-hover)] transition-colors cursor-pointer"
+          title="Profil"
+          aria-label="Profil"
+        >
+          @if (store.incognitoMode()) {
+            <span class="w-6 h-6 rounded-full bg-[#3c4043] text-white flex items-center justify-center">
+              <mat-icon class="!text-[15px] !w-[15px] !h-[15px]">visibility_off</mat-icon>
+            </span>
+          } @else {
+            <span class="w-6 h-6 rounded-full bg-[var(--chrome-accent)] text-white dark:text-[#041e49] text-[12px] font-semibold flex items-center justify-center">G</span>
+          }
+        </button>
+
+        @if (profileOpen()) {
+          <div
+            class="chrome-pop absolute right-0 top-10 w-[260px] rounded-2xl bg-[var(--chrome-menu-bg)] border border-[var(--chrome-border)] shadow-xl p-4 z-50 text-center"
+            role="dialog"
+            tabindex="-1"
+            (click)="$event.stopPropagation()"
+            (keydown)="$event.stopPropagation()"
+          >
+            <div class="w-12 h-12 rounded-full mx-auto mb-2.5 flex items-center justify-center text-[18px] font-semibold"
+                 [class.bg-[#3c4043]]="store.incognitoMode()"
+                 [class.text-white]="store.incognitoMode() || !store.incognitoMode()"
+                 [class.bg-[var(--chrome-accent)]]="!store.incognitoMode()">
+              @if (store.incognitoMode()) {
+                <mat-icon>visibility_off</mat-icon>
+              } @else {
+                <span>G</span>
+              }
+            </div>
+            <p class="text-[14px] font-semibold">{{ store.incognitoMode() ? 'Samaran' : 'Profil Chrome' }}</p>
+            <p class="text-[12px] text-[var(--chrome-text-muted)] mb-3">
+              {{ store.incognitoMode() ? 'Histori tidak disimpan' : 'Data tersimpan di browser ini' }}
+            </p>
+            <div class="border-t border-[var(--chrome-border)] pt-2 space-y-1 text-left">
+              @if (store.incognitoMode()) {
+                <button
+                  type="button"
+                  (click)="store.exitIncognito(); profileOpen.set(false)"
+                  class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[var(--chrome-menu-hover)] text-[13px] cursor-pointer"
+                >
+                  <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">logout</mat-icon>
+                  <span>Keluar dari Samaran</span>
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  (click)="store.openIncognitoWindow(); profileOpen.set(false)"
+                  class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[var(--chrome-menu-hover)] text-[13px] cursor-pointer"
+                >
+                  <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">visibility_off</mat-icon>
+                  <span>Buka jendela Samaran</span>
+                </button>
+              }
+              <button
+                type="button"
+                (click)="store.customizeDrawerOpen.set(true); profileOpen.set(false)"
+                class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[var(--chrome-menu-hover)] text-[13px] cursor-pointer"
+              >
+                <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">palette</mat-icon>
+                <span>Sesuaikan Chrome</span>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- 3-Dot Chrome Menu -->
+      <div class="relative">
+        <button
+          type="button"
+          (click)="toggleMenu($event)"
+          class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--chrome-menu-hover)] transition-colors cursor-pointer"
+          title="Sesuaikan dan kontrol Google Chrome"
+          aria-label="Menu Chrome"
+        >
+          <mat-icon class="!text-[19px] !w-[19px] !h-[19px]">more_vert</mat-icon>
+        </button>
+
+        @if (menuOpen()) {
+          <div
+            class="chrome-pop absolute right-0 top-10 w-[280px] rounded-2xl bg-[var(--chrome-menu-bg)] border border-[var(--chrome-border)] shadow-xl py-2 z-50 text-[13px]"
+            role="menu"
+            tabindex="-1"
+            (click)="$event.stopPropagation()"
+            (keydown)="$event.stopPropagation()"
+          >
+            <button type="button" (click)="store.newTab(); focusOmnibox(); menuOpen.set(false)" class="w-full flex items-center justify-between px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+              <span class="flex items-center gap-3"><mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">tab</mat-icon><span>Tab baru</span></span>
+              <span class="text-[11px] text-[var(--chrome-text-muted)]">Ctrl+T</span>
+            </button>
+            <button type="button" (click)="store.openIncognitoWindow(); menuOpen.set(false)" class="w-full flex items-center justify-between px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+              <span class="flex items-center gap-3"><mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">visibility_off</mat-icon><span>Jendela Samaran baru</span></span>
+              <span class="text-[11px] text-[var(--chrome-text-muted)]">Ctrl+Shift+N</span>
+            </button>
+            <div class="my-1.5 border-t border-[var(--chrome-border)]"></div>
+            <button type="button" (click)="openInternal('chrome://history')" class="w-full flex items-center justify-between px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+              <span class="flex items-center gap-3"><mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">history</mat-icon><span>Histori</span></span>
+              <span class="text-[11px] text-[var(--chrome-text-muted)]">Ctrl+H</span>
+            </button>
+            <button type="button" (click)="openInternal('chrome://downloads')" class="w-full flex items-center justify-between px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+              <span class="flex items-center gap-3"><mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">download</mat-icon><span>Download</span></span>
+              <span class="text-[11px] text-[var(--chrome-text-muted)]">Ctrl+J</span>
+            </button>
+            <button type="button" (click)="openInternal('chrome://bookmarks')" class="w-full flex items-center justify-between px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+              <span class="flex items-center gap-3"><mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">star_border</mat-icon><span>Bookmark</span></span>
+              <span class="text-[11px] text-[var(--chrome-text-muted)]">Ctrl+Shift+B</span>
+            </button>
+            <div class="my-1.5 border-t border-[var(--chrome-border)]"></div>
+            <div class="flex items-center justify-between px-4 py-1.5">
+              <span class="flex items-center gap-3"><mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">zoom_in</mat-icon><span>Zoom</span></span>
+              <div class="flex items-center gap-1">
+                <button type="button" (click)="store.adjustZoom(-1)" class="w-7 h-6 rounded-md hover:bg-[var(--chrome-menu-hover)] flex items-center justify-center cursor-pointer" aria-label="Perkecil">-</button>
+                <span class="w-10 text-center text-[12px] tabular-nums">{{ store.settings().zoomLevel }}%</span>
+                <button type="button" (click)="store.adjustZoom(1)" class="w-7 h-6 rounded-md hover:bg-[var(--chrome-menu-hover)] flex items-center justify-center cursor-pointer" aria-label="Perbesar">+</button>
+                <button type="button" (click)="store.toggleFullscreen(); menuOpen.set(false)" class="w-7 h-6 rounded-md hover:bg-[var(--chrome-menu-hover)] flex items-center justify-center ml-1 cursor-pointer" title="Layar penuh">
+                  <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">fullscreen</mat-icon>
+                </button>
+              </div>
+            </div>
+            <div class="my-1.5 border-t border-[var(--chrome-border)]"></div>
+            <button type="button" (click)="printPage()" class="w-full flex items-center justify-between px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+              <span class="flex items-center gap-3"><mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">print</mat-icon><span>Cetak...</span></span>
+              <span class="text-[11px] text-[var(--chrome-text-muted)]">Ctrl+P</span>
+            </button>
+            <button type="button" (click)="store.saveCurrentPage(); menuOpen.set(false)" class="w-full flex items-center justify-between px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+              <span class="flex items-center gap-3"><mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">save</mat-icon><span>Simpan halaman</span></span>
+              <span class="text-[11px] text-[var(--chrome-text-muted)]">HTML</span>
+            </button>
+            <button type="button" (click)="openFindBar(); menuOpen.set(false)" class="w-full flex items-center justify-between px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+              <span class="flex items-center gap-3"><mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">find_in_page</mat-icon><span>Cari di halaman</span></span>
+              <span class="text-[11px] text-[var(--chrome-text-muted)]">Ctrl+F</span>
+            </button>
+            <button type="button" (click)="store.customizeDrawerOpen.set(true); menuOpen.set(false)" class="w-full flex items-center gap-3 px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+              <mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">palette</mat-icon>
+              <span>Sesuaikan Chrome</span>
+            </button>
+            <button type="button" (click)="store.updateSettings({showBookmarkBar: !store.settings().showBookmarkBar}); menuOpen.set(false)" class="w-full flex items-center justify-between px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+              <span class="flex items-center gap-3"><mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">view_agenda</mat-icon><span>Bilah bookmark</span></span>
+              <span class="text-[11px] text-[var(--chrome-accent)]">{{ store.settings().showBookmarkBar ? 'Tampil' : 'Sembunyi' }}</span>
+            </button>
+            <div class="my-1.5 border-t border-[var(--chrome-border)]"></div>
+            <button type="button" (click)="openInternal('chrome://settings')" class="w-full flex items-center gap-3 px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+              <mat-icon class="!text-[18px] !w-[18px] !h-[18px] text-[var(--chrome-text-muted)]">settings</mat-icon>
+              <span>Setelan</span>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 3. BOOKMARK BAR ================= -->
+  @if (store.settings().showBookmarkBar) {
+    <div class="h-[34px] shrink-0 flex items-center gap-1 px-2.5 bg-[var(--chrome-toolbar)] border-b border-[var(--chrome-border)] overflow-x-auto no-scrollbar z-10">
+      @for (bm of store.bookmarkBarItems(); track bm.id) {
+        <button
+          type="button"
+          (click)="store.navigate(bm.url)"
+          class="flex items-center gap-1.5 h-[26px] px-2 rounded-full hover:bg-[var(--chrome-menu-hover)] text-[12px] text-[var(--chrome-text)] transition-colors shrink-0 whitespace-nowrap max-w-[170px] cursor-pointer"
+          [title]="bm.url"
+        >
+          <app-favicon-badge [url]="bm.url" [size]="14" />
+          <span class="truncate">{{ bm.title }}</span>
+        </button>
+      }
+      <button
+        type="button"
+        (click)="openInternal('chrome://bookmarks')"
+        class="ml-auto flex items-center gap-1 h-[26px] px-2 rounded-full hover:bg-[var(--chrome-menu-hover)] text-[12px] text-[var(--chrome-text-muted)] shrink-0 whitespace-nowrap cursor-pointer"
+        title="Kelola semua bookmark"
+      >
+        <mat-icon class="!text-[15px] !w-[15px] !h-[15px]">folder_open</mat-icon>
+        <span class="hidden sm:inline">Semua bookmark</span>
+      </button>
+    </div>
+  }
+
+  <!-- Thin Chrome Loading Progress Bar -->
+  <div class="relative h-[2px] w-full shrink-0 bg-transparent overflow-hidden z-20">
+    @if (activeTab()?.loading) {
+      <div class="chrome-loading-bar h-full w-full bg-[var(--chrome-accent)]"></div>
+    }
+  </div>
+
+  <!-- ================= 4. MAIN VIEWPORT + CUSTOMIZE DRAWER ================= -->
+  <div class="flex-1 flex min-h-0 relative overflow-hidden bg-[var(--chrome-page-bg)]">
+    <main class="flex-1 min-w-0 h-full relative overflow-hidden">
+      <!-- Built-in Chrome Pages -->
+      @if (activeTab(); as tab) {
+        @if (activeIsNewTab()) {
+          <app-new-tab-page />
+        } @else if (activeIsSearch()) {
+          <app-search-results-page [url]="tab.url" />
+        } @else if (tab.url === 'chrome://history') {
+          <app-history-page />
+        } @else if (tab.url === 'chrome://bookmarks') {
+          <app-bookmarks-page />
+        } @else if (tab.url === 'chrome://downloads') {
+          <app-downloads-page />
+        } @else if (tab.url === 'chrome://settings' || tab.url === 'chrome://about') {
+          <app-settings-page />
+        } @else if (tab.readerMode) {
+          <app-reader-view [url]="tab.url" />
+        } @else if (activeIsYouTube()) {
+          <app-youtube-view [url]="tab.url" [reloadKey]="tab.reloadKey" />
+        }
+      }
+
+      <!-- Live Proxied Web Tabs (Kept alive in background using [hidden] just like Chrome!) -->
+      @for (tab of activeExternalTabs(); track tab.id) {
+        <iframe
+          [attr.data-tab-id]="tab.id"
+          [hidden]="tab.id !== store.currentActiveTabId()"
+          [src]="getProxySafeUrl(tab)"
+          [title]="tab.title"
+          (load)="onIframeLoad(tab.id)"
+          sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads allow-presentation"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
+          referrerpolicy="no-referrer"
+          class="w-full h-full border-0 bg-white"
+          [style.transform]="store.settings().zoomLevel !== 100 ? 'scale(' + (store.settings().zoomLevel / 100) + ')' : 'none'"
+          [style.transformOrigin]="'top left'"
+          [style.width]="store.settings().zoomLevel !== 100 ? (10000 / store.settings().zoomLevel) + '%' : '100%'"
+          [style.height]="store.settings().zoomLevel !== 100 ? (10000 / store.settings().zoomLevel) + '%' : '100%'"
+        ></iframe>
+      }
+
+      <!-- Floating Find in Page Bar (Ctrl+F) -->
+      @if (store.findBarOpen()) {
+        <div
+          class="chrome-pop fixed top-[96px] right-6 z-40 flex items-center gap-1 bg-[var(--chrome-menu-bg)] border border-[var(--chrome-border)] shadow-xl rounded-xl px-3 py-1.5"
+          role="search"
+          tabindex="-1"
+          (click)="$event.stopPropagation()"
+          (keydown)="$event.stopPropagation()"
+        >
+          <input
+            #findInput
+            [formControl]="findCtrl"
+            (keydown.enter)="runFind('next')"
+            type="text"
+            placeholder="Cari di halaman..."
+            class="w-[180px] bg-transparent text-[13px] outline-none"
+          />
+          <button type="button" (click)="runFind('prev')" class="w-7 h-7 rounded-full hover:bg-[var(--chrome-menu-hover)] flex items-center justify-center cursor-pointer" title="Sebelumnya">
+            <mat-icon class="!text-[17px] !w-[17px] !h-[17px]">keyboard_arrow_up</mat-icon>
+          </button>
+          <button type="button" (click)="runFind('next')" class="w-7 h-7 rounded-full hover:bg-[var(--chrome-menu-hover)] flex items-center justify-center cursor-pointer" title="Berikutnya">
+            <mat-icon class="!text-[17px] !w-[17px] !h-[17px]">keyboard_arrow_down</mat-icon>
+          </button>
+          <button type="button" (click)="closeFindBar()" class="w-7 h-7 rounded-full hover:bg-[var(--chrome-menu-hover)] flex items-center justify-center cursor-pointer" title="Tutup">
+            <mat-icon class="!text-[17px] !w-[17px] !h-[17px]">close</mat-icon>
+          </button>
+        </div>
+      }
+
+      <!-- Authentic Chrome Bottom-Left Hover URL Status Bubble -->
+      @if (store.statusHoverUrl()) {
+        <div class="pointer-events-none fixed bottom-0 left-0 z-30 max-w-[460px] px-2.5 py-1 rounded-tr-md bg-[var(--chrome-toolbar)] border-t border-r border-[var(--chrome-border)] shadow-xs text-[11px] text-[var(--chrome-text-muted)] truncate">
+          {{ store.statusHoverUrl() }}
+        </div>
+      }
+
+      <!-- Subtle Toast Notification -->
+      @if (store.toastMessage(); as msg) {
+        <div class="chrome-pop pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#202124] text-white text-[13px] shadow-lg">
+          {{ msg }}
+        </div>
+      }
+    </main>
+
+    <!-- Customize Chrome Right Side Panel -->
+    <app-customize-drawer />
+  </div>
+
+  <!-- ================= 5. TAB RIGHT-CLICK CONTEXT MENU ================= -->
+  @if (contextMenu(); as cm) {
+    <div
+      class="chrome-pop fixed z-50 w-[236px] rounded-2xl bg-[var(--chrome-menu-bg)] border border-[var(--chrome-border)] shadow-xl py-1.5 text-[13px]"
+      role="menu"
+      tabindex="-1"
+      [style.left.px]="cm.x"
+      [style.top.px]="cm.y"
+      (click)="$event.stopPropagation()"
+      (keydown)="$event.stopPropagation()"
+    >
+      <button type="button" (click)="store.openNewTabNextTo(cm.tab.id); focusOmnibox(); closeAllPopovers()" class="w-full text-left px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">Tab baru di kanan</button>
+      <button type="button" (click)="store.duplicateTab(cm.tab.id); closeAllPopovers()" class="w-full text-left px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">Duplikat tab</button>
+      <button type="button" (click)="store.togglePinTab(cm.tab.id); closeAllPopovers()" class="w-full text-left px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+        {{ cm.tab.pinned ? 'Lepas sematan tab' : 'Sematkan tab' }}
+      </button>
+      <button type="button" (click)="store.toggleMuteTab(cm.tab.id); closeAllPopovers()" class="w-full text-left px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">
+        {{ cm.tab.muted ? 'Bunyikan situs' : 'Bisukan situs' }}
+      </button>
+      <button type="button" (click)="store.reloadTab(cm.tab.id); closeAllPopovers()" class="w-full text-left px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">Muat ulang</button>
+      <div class="my-1 border-t border-[var(--chrome-border)]"></div>
+      @if (!cm.tab.groupId) {
+        <div class="px-4 py-1.5">
+          <p class="text-[11px] text-[var(--chrome-text-muted)] mb-1.5">Tambahkan ke grup baru</p>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            @for (c of groupColors; track c[0]) {
+              <button
+                type="button"
+                (click)="store.createGroupForTab(cm.tab.id, 'Grup', c[0]); closeAllPopovers()"
+                class="w-4 h-4 rounded-full cursor-pointer hover:scale-110 transition-transform"
+                [style.backgroundColor]="c[1].hex"
+                [title]="c[1].label"
+              ></button>
+            }
+          </div>
+        </div>
+      } @else {
+        <button type="button" (click)="store.removeTabFromGroup(cm.tab.id); closeAllPopovers()" class="w-full text-left px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">Hapus dari grup</button>
+      }
+      <div class="my-1 border-t border-[var(--chrome-border)]"></div>
+      <button type="button" (click)="store.closeTab(cm.tab.id); closeAllPopovers()" class="w-full text-left px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">Tutup tab</button>
+      <button type="button" (click)="store.closeOtherTabs(cm.tab.id); closeAllPopovers()" class="w-full text-left px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">Tutup tab lainnya</button>
+      <button type="button" (click)="store.reopenClosedTab(); closeAllPopovers()" class="w-full text-left px-4 py-1.5 hover:bg-[var(--chrome-menu-hover)] cursor-pointer">Buka kembali tab yang ditutup</button>
+    </div>
+  }
+</div>
